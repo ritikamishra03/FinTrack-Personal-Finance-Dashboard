@@ -1,24 +1,50 @@
-# README
+# FinTrack — Personal Finance Dashboard
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A Ruby on Rails foundation for a personal finance dashboard.
 
-Things you may want to cover:
+## Current status
 
-* Ruby version
+Early-stage project. The current routes expose Rails health and PWA-related endpoints. Transaction management, financial dashboards and authentication are planned features rather than verified functionality.
 
-* System dependencies
+## Technology stack
 
-* Configuration
+- Ruby 3.4.4 and Rails 8.1.2
+- SQLite and Active Record
+- Hotwire (Turbo and Stimulus), Importmap and Propshaft
+- Puma
+- Solid Queue, Solid Cache and Solid Cable dependencies
 
-* Database creation
+## Local setup
 
-* Database initialization
+Install Ruby 3.4.4, Bundler and SQLite, then run:
 
-* How to run the test suite
+```bash
+bundle install
+bin/rails db:prepare
+bin/rails server
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+Check the application health at `http://localhost:3000/up`.
 
-* Deployment instructions
+## Verification
 
-* ...
+```bash
+bin/rails test
+bin/rubocop
+bin/brakeman --no-pager
+bin/bundler-audit
+```
+
+Test results have not been independently verified.
+
+## Roadmap
+
+- User authentication and account isolation
+- Income and expense transactions with categories
+- Decimal-safe financial calculations and validation
+- Monthly summaries and dashboard charts
+- Model, request and system tests
+
+## Author
+
+[Ritika Mishra](https://github.com/ritikamishra03)
